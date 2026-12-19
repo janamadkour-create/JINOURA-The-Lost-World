@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>JINOURA – The Lost World</title>
+  <link rel="stylesheet" href="style.css">
+
+  <!-- Three.js is loaded from a CDN. The import map lets our files write: import * as THREE from 'three' -->
+  <script type="importmap">
+    { "imports": { "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js" } }
+  </script>
+</head>
+<body>
+  <!-- WebGLRenderer draws the 3D scene onto this canvas -->
+  <canvas id="gameCanvas"></canvas>
+
+  <!-- In-game HUD -->
+  <div id="hud" class="hidden">
+    <div id="scoreBox">Score: <span id="scoreText">0</span><br>Crystals: <span id="crystalText">0</span></div>
+    <div id="levelBox"><span id="levelText"></span></div>
+    <div id="timerBox">Time: <span id="timerText">0</span></div>
+    <div id="messageText"></div>
+    <div id="helpBox">WASD / Arrows: move &nbsp; Space: jump, again = double jump, hold = glide &nbsp; Mouse: camera &nbsp; <b>Esc / P: pause</b> &nbsp; M: mute</div>
+  </div>
+
+  <!-- Main menu -->
+  <div id="menu" class="screen">
+    <h1>JINOURA</h1>
+    <h2>The Lost World</h2>
+    <p>Princess Nyra must cross five floating realms, gather the royal crystals,
+       and reach the golden platform before time runs out.</p>
+    <p><b>WASD / Arrows</b> move &middot; <b>Space</b> jump (press twice for a double jump, hold to glide)<br>
+       <b>Mouse</b> rotate camera &middot; <b>Jump on imps</b> to defeat them<br>
+       <b>Esc</b> or <b>P</b> pause &middot; <b>M</b> sound on/off</p>
+    <button id="startBtn">Start Game</button>
+    <div><button class="soundToggle">Sound: On</button></div>
+  </div>
+
+  <!-- Story screen shown before level 1 -->
+  <div id="storyScreen" class="screen hidden">
+    <h1 id="storyTitle"></h1>
+    <p id="storyText" class="story"></p>
+    <button id="storyBtn">Begin the Journey</button>
+  </div>
+
+  <!-- Pause menu -->
+  <div id="pauseScreen" class="screen hidden">
+    <h1>Paused</h1>
+    <h2>Take a breath, Princess</h2>
+    <div>
+      <button id="resumeBtn">Resume</button>
+      <button id="pauseRestartBtn">Restart Level</button>
+      <button id="quitBtn">Main Menu</button>
+    </div>
+    <div class="options">
+      <button class="soundToggle">Sound: On</button>
+      <label>Volume <input type="range" id="volume" min="0" max="100" value="70"></label>
+    </div>
+    <p class="hint">Press Esc or P to resume</p>
+  </div>
+
+  <!-- Level complete / win / lose screen -->
+  <div id="endScreen" class="screen hidden">
+    <h1 id="endTitle"></h1>
+    <p id="endText"></p>
+    <p id="endStory" class="story"></p>
+    <div>
+      <button id="nextBtn">Next Level</button>
+      <button id="restartBtn">Restart</button>
+    </div>
+  </div>
+
+  <script type="module" src="js/main.js"></script>
+</body>
+</html>
